@@ -1,5 +1,6 @@
 <script>
   import Info from "./helpers/info.svelte";
+  import Heart from "./helpers/heart.svelte";
 </script>
 
 <div class="card">
@@ -9,13 +10,15 @@
   </div>
   <div class="card-body">
     <div class="mid-row">
-      <button class="fav-btn" aria-label="Spara">
-        <Info />
+      <button class="middle-svg" aria-label="Spara">
+        <Heart />
       </button>
       <div class="logo-box">
         <img src="/images/tv4.png" alt="logo" />
       </div>
-      <div class="info-wrap"><Info /></div>
+      <div class="middle-svg">
+        <Info />
+      </div>
     </div>
     <p class="title">FIFA Fotbolls-VM – 50 % rabatt i 3 mån på TV4 Play Sport</p>
     <span class="condition">Ingen bindningstid</span>
@@ -37,15 +40,14 @@
 
   .card-image {
     position: relative;
-    height: 108px;
-    border-radius: 12px 12px 0 0;
-    overflow: hidden;
+    width: 100%;
   }
 
   .card-image img {
-    width: 100%;
     height: 100%;
-    object-fit: cover;
+    width: 100%;
+    border-top-right-radius: 12px;
+    border-top-left-radius: 12px;
   }
 
   .kampanj {
@@ -68,6 +70,9 @@
     align-items: center;
     gap: 5px;
     border-radius: 0 0 12px 12px;
+    height: 20px;
+    z-index: 2;
+    height: -200px;
   }
 
   .mid-row {
@@ -75,7 +80,7 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    margin-top: -18px;
+    margin-top: -45px;
     position: relative;
     z-index: 1;
   }
@@ -92,25 +97,36 @@
   .logo-box {
     background: white;
     border-radius: 8px;
-    height: 42px;
-    width: 64px;
+    height: 50px;
+    width: 150px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 1px 6px rgba(0,0,0,0.12);
     padding: 4px;
   }
 
   .logo-box img {
-    max-width: 100%;
-    max-height: 100%;
+    max-width: 86%;
+    max-height: 86%;
     object-fit: contain;
+    margin-top: 5px;
   }
 
-  .info-wrap {
+  .middle-svg {
     display: flex;
     align-items: center;
     padding: 4px;
+    margin-top: 20px;
+  }
+
+  button  {
+    background: none;
+    color: inherit;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    outline: inherit;
   }
 
   .title {

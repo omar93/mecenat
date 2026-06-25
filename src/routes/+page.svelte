@@ -192,6 +192,9 @@
   /* Discount section */
   .discount-section {
     padding: 0 12px;
+    width: 100%;
+    padding:0px;
+    margin: 0px;
   }
 
   .section-header {
