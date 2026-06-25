@@ -1,151 +1,144 @@
 <script>
-    import Info from "./helpers/info.svelte";
+  import Info from "./helpers/info.svelte";
 </script>
 
-<div id="wrapper">
-
-  <div id="kampanj">KAMPANJ</div>
-
-  <!-- svelte-ignore a11y_missing_attribute -->
-  <img src="/images/banner.jpg"/>
-
-  <a id="mini-logo" href="link-to-details">
-    <!-- svelte-ignore a11y_missing_attribute -->
-    <img src="/images/tv4.png"/>
-  </a>
-
-  <a id="description" href="link-to-details">jag är texten under mini loggan</a>
-
-  <div id="info">
-    <Info/>
+<div class="card">
+  <div class="card-image">
+    <span class="kampanj">KAMPANJ</span>
+    <img src="/images/banner.jpg" alt="" />
   </div>
-
-  <p>
-    FIFA Fotbolls-VM – 50 % rabatt i 3 mån på TV4 Play Sport
-  </p>
-
-  <span id="orange-text">Ingen bindningstid</span>
-
-  <a id="blue-button" href="link-to-details">Till rabatten</a>
-
+  <div class="card-body">
+    <div class="mid-row">
+      <button class="fav-btn" aria-label="Spara">
+        <Info />
+      </button>
+      <div class="logo-box">
+        <img src="/images/tv4.png" alt="logo" />
+      </div>
+      <div class="info-wrap"><Info /></div>
+    </div>
+    <p class="title">FIFA Fotbolls-VM – 50 % rabatt i 3 mån på TV4 Play Sport</p>
+    <span class="condition">Ingen bindningstid</span>
+    <button class="cta">Till rabatten</button>
+  </div>
 </div>
 
-
 <style>
+  .card {
+    flex-shrink: 0;
+    width: 250px;
+    height: 250px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+    font-family: sans-serif;
+    overflow: visible;
+  }
 
-  #kampanj {
+  .card-image {
+    position: relative;
+    height: 108px;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .kampanj {
     position: absolute;
-    background-color: rgb(239, 110, 0);
-    width:30%;
-    height: 20px;
-    border-radius: 3px;
-    color:white;
-    left:-5px;
     top: 10px;
-    font-size: 12px;
+    left: -4px;
+    background: rgb(239, 110, 0);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+    z-index: 1;
+  }
+
+  .card-body {
+    padding: 0 10px 12px;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .mid-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: -18px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .fav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
     align-items: center;
   }
 
-  #wrapper {
-    font-family: sans-serif;
-    position: relative;
-    width: 250px;
-    height: 250px;
-    border-radius: 10px;
+  .logo-box {
+    background: white;
+    border-radius: 8px;
+    height: 42px;
+    width: 64px;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.12);
+    padding: 4px;
   }
 
-  div > img {
-    flex-basis: 25%;
-    border-radius: 10px;
+  .logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
   }
 
-  div > a {
+  .info-wrap {
+    display: flex;
+    align-items: center;
+    padding: 4px;
+  }
+
+  .title {
+    font-size: 12px;
+    font-weight: 600;
     text-align: center;
-    padding: 5px;
+    color: #111;
+    line-height: 1.4;
+    margin: 0;
   }
 
-  #mini-logo {
-    z-index: 1;
-    flex: 1;
-    position: absolute;
-    top: 35%;
-    transform: translateY(-50%);
-    left: 50%;
-    transform: translate(-50%, -50%);
-    border-radius: 4px;
-    height: 50px;
-    width: 50%;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-color: white;
+  .condition {
+    font-size: 12px;
+    color: rgb(239, 110, 0);
+    font-weight: 500;
   }
 
-  #mini-logo >img {
-    width: 60%;
-    height: 80%;
-    margin-top: 2%;
-    
-  }
-
-  a {
-    text-decoration: none;
-    color: black
-  }
-
-  #description {
-    position: absolute;
-    top: 30%;
-    background-color: white;
-    width: 96%;
-    height: 60%;
-    color: transparent;
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-  }
-
-  #blue-button {
-    position: absolute;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 75%;
-    height: 20px;
-    background-color: #10a5c5;
+  .cta {
+    background: #10a5c5;
     color: white;
-    border-radius: 2rem;
-
-  }
-
-  #info {
-    position: absolute;
-    top: 90px;
-    right: 10px;
-  }
-
-  p {
-    display: table-cell;
-    vertical-align: middle;
-    text-align: center;
-    position: absolute;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 0;
+    width: 92%;
     font-size: 13px;
-    top: 45%;
-    color:black;
-    z-index: 1;
-    width: 85%;
-    left: 10%;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 2px;
+    font-family: sans-serif;
   }
-
-  #orange-text {
-    position: absolute;
-    width: 80%;
-    left: 30%;
-    top: 65%;
-    font-size: 13px;
-    color:orange;
-    z-index: 2;
-  }
-  </style>
+</style>
