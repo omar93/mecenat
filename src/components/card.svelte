@@ -4,21 +4,28 @@
 </script>
 
 <div class="card">
+
   <div class="card-image">
     <span class="kampanj">KAMPANJ</span>
     <img src="/images/banner.jpg" alt="" />
   </div>
+
   <div class="card-body">
+
     <div class="mid-row">
+
       <button class="middle-svg" aria-label="Spara">
         <Heart />
       </button>
+
       <div class="logo-box">
         <img src="/images/tv4.png" alt="logo" />
       </div>
+
       <div class="middle-svg">
         <Info />
       </div>
+
     </div>
     <p class="title">FIFA Fotbolls-VM – 50 % rabatt i 3 mån på TV4 Play Sport</p>
     <span class="condition">Ingen bindningstid</span>
@@ -35,7 +42,8 @@
     background: white;
     box-shadow: 0 1px 6px rgba(0,0,0,0.08);
     font-family: sans-serif;
-    overflow: visible;
+    display: flex;
+    flex-direction: column;
   }
 
   .card-image {
@@ -52,27 +60,29 @@
 
   .kampanj {
     position: absolute;
+    height: 22.5px;
+    width: 75px;
     top: 10px;
-    left: -4px;
+    left: -6px;
     background: rgb(239, 110, 0);
     color: white;
-    font-size: 10px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 500;
     padding: 3px 8px;
     border-radius: 3px;
     z-index: 1;
   }
 
   .card-body {
+    position: relative;
+    background: white;
+    margin-top: -22.5px;
     padding: 0 10px 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 5px;
-    border-radius: 0 0 12px 12px;
-    height: 20px;
     z-index: 2;
-    height: -200px;
   }
 
   .mid-row {
@@ -80,25 +90,16 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    margin-top: -45px;
+    margin-top: -25px;
     position: relative;
     z-index: 1;
-  }
-
-  .fav-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-    display: flex;
-    align-items: center;
   }
 
   .logo-box {
     background: white;
     border-radius: 8px;
     height: 50px;
-    width: 150px;
+    width: 125px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -150,11 +151,16 @@
     border: none;
     border-radius: 999px;
     padding: 9px 0;
-    width: 92%;
-    font-size: 13px;
+    width: 82%;
+    height: 30px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    margin-top: 2px;
-    font-family: sans-serif;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Roboto, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-weight: 500;
   }
 </style>

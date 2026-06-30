@@ -1,6 +1,11 @@
 <script>
   import Card from "../../components/card.svelte";
+  import Arrow from "../../components/helpers/arrow.svelte";
+  import Heart from "../../components/helpers/heart.svelte";
+  import Message from "../../components/helpers/message.svelte";
   import Info from "../../components/helpers/info.svelte";
+  import Nav from "../../components/nav.svelte";
+    import Search from "../../components/helpers/search.svelte";
 </script>
 
 <div class="app">
@@ -21,15 +26,11 @@
   <!-- Search header -->
   <header>
     <div class="search-bar">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#888" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <Search />
       <span class="placeholder">Hitta dina rabatter</span>
     </div>
-    <button class="icon-btn" aria-label="Favoriter">
-      <Info />
-    </button>
-    <button class="icon-btn" aria-label="Meddelanden">
-      <Info />
-    </button>
+      <Heart />
+      <Message />
   </header>
 
   <!-- Hero banner -->
@@ -48,7 +49,9 @@
   <section class="discount-section">
     <div class="section-header">
       <h2>Somriga alumnirabatter ☀️</h2>
-      <a href="/utforska" class="see-all">→</a>
+            <div>
+        <Arrow />
+      </div>
     </div>
     <div class="cards-scroll">
       <Card />
@@ -63,7 +66,9 @@
   <section class="discount-section" style="margin-top: 20px;">
     <div class="section-header">
       <h2>Boka nästa äventyr 🌍</h2>
-      <a href="/utforska" class="see-all">→</a>
+      <div>
+        <Arrow />
+      </div>
     </div>
     <div class="cards-scroll">
       <Card />
@@ -72,31 +77,14 @@
     </div>
   </section>
 
+  <!-- Bottom navigation -->
+  <div class="bottom-nav">
+    <Nav />
+  </div>
+
 </div>
 
-<!-- Bottom navigation -->
-<nav class="bottom-nav">
-  <a href="/" class="nav-item active">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-    <span>HEM</span>
-  </a>
-  <a href="/utforska" class="nav-item">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <span>UTFORSKA</span>
-  </a>
-  <a href="/kort" class="nav-item">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-    <span>KORT</span>
-  </a>
-  <a href="/kampanjer" class="nav-item">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-    <span>KAMPANJER</span>
-  </a>
-  <a href="/nyheter" class="nav-item">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v6l2-1 2 1V2"/><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
-    <span>NYHETER</span>
-  </a>
-</nav>
+
 
 <style>
   :global(*, *::before, *::after) {
@@ -153,24 +141,16 @@
     background: #f0f0f0;
     border-radius: 999px;
     padding: 8px 14px;
-    color: #888;
-    font-size: 14px;
+    color: #020202;
+    font-size: 16px;
+    height: 50px;
   }
 
   .placeholder {
-    color: #aaa;
-    font-size: 14px;
+    color: #8c8c8ceb;
+    font-size: 16px;
   }
 
-  .icon-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: #333;
-    display: flex;
-    align-items: center;
-    padding: 4px;
-  }
 
   /* Hero */
   .hero {
@@ -251,8 +231,7 @@
   }
 
   .section-header h2 {
-    font-size: 18px;
-    font-weight: 700;
+    font-weight: 500;
   }
 
   .see-all {
@@ -264,8 +243,9 @@
 
   .cards-scroll {
     display: flex;
-    gap: 12px;
+    gap: 22px;
     overflow-x: auto;
+    height: 280px;
     padding-bottom: 8px;
     scrollbar-width: none;
   }
@@ -276,6 +256,7 @@
 
   /* Bottom nav */
   .bottom-nav {
+    z-index: 10;
     position: fixed;
     bottom: 0;
     left: 50%;
@@ -285,22 +266,5 @@
     background: white;
     display: flex;
     border-top: 1px solid #e5e5e5;
-  }
-
-  .nav-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    padding: 10px 4px;
-    text-decoration: none;
-    color: #888;
-    font-size: 10px;
-    font-weight: 600;
-  }
-
-  .nav-item.active {
-    color: #333;
   }
 </style>
