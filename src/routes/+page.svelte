@@ -1,6 +1,12 @@
 <script>
   import Card from "../components/card.svelte";
   import Nav from "../components/nav.svelte";
+
+  let { data } = $props();
+
+  // First scraped list ("Somriga studentrabatter ☀️") feeds the home section.
+  const featured = $derived(data.lists?.[0]);
+  const items = $derived(featured?.items ?? []);
 </script>
 
 <div class="app">
@@ -35,15 +41,13 @@
   <!-- Discount section -->
   <section class="discount-section">
     <div class="section-header">
-      <h2>Somriga studentrabatter ☀️</h2>
+      <h2>{featured?.title ?? "Somriga studentrabatter ☀️"}</h2>
       <a href="/utforska" class="see-all">→</a>
     </div>
     <div class="cards-scroll">
-      <Card />
-      <Card />
-      <Card />
-      <Card />
-      <Card />
+      {#each items as item (item.id)}
+        <Card {item} />
+      {/each}
     </div>
   </section>
 

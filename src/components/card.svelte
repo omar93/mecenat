@@ -1,13 +1,29 @@
 <script>
   import Info from "./helpers/info.svelte";
   import Heart from "./helpers/heart.svelte";
+
+  let { item = null } = $props();
+
+  // Fallback so a bare <Card /> (e.g. on the test page) still renders.
+  const fallback = {
+    title: "FIFA Fotbolls-VM – 50 % rabatt i 3 mån på TV4 Play Sport",
+    subtitle: "Ingen bindningstid",
+    brandName: "TV4 Play",
+    brandLogo: "/images/tv4.png",
+    image: "/images/banner.jpg",
+    isCampaign: true,
+  };
+
+  const offer = $derived(item ?? fallback);
 </script>
 
 <div class="card">
 
   <div class="card-image">
-    <span class="kampanj">KAMPANJ</span>
-    <img src="/images/banner.jpg" alt="" />
+    {#if offer.isCampaign}
+      <span class="kampanj">KAMPANJ</span>
+    {/if}
+    <img src={offer.image ?? "/images/banner.jpg"} alt={offer.title} />
   </div>
 
   <div class="card-body">
@@ -19,7 +35,7 @@
       </button>
 
       <div class="logo-box">
-        <img src="/images/tv4.png" alt="logo" />
+        <img src={offer.brandLogo} alt={offer.brandName} />
       </div>
 
       <div class="middle-svg">
@@ -27,8 +43,10 @@
       </div>
 
     </div>
-    <p class="title">FIFA Fotbolls-VM – 50 % rabatt i 3 mån på TV4 Play Sport</p>
-    <span class="condition">Ingen bindningstid</span>
+    <p class="title">{offer.title}</p>
+    {#if offer.subtitle}
+      <span class="condition">{offer.subtitle}</span>
+    {/if}
     <button class="cta">Till rabatten</button>
   </div>
 </div>
