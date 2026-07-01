@@ -4,9 +4,22 @@
 
   let { data } = $props();
 
-  // First scraped list ("Somriga studentrabatter ☀️") feeds the home section.
-  const featured = $derived(data.lists?.[0]);
-  const items = $derived(featured?.items ?? []);
+  const lists = $derived(data.lists ?? []);
+  const trending = $derived(data.trending ?? []);
+
+  // Prefer the scraped homepage hero banner; fall back to the first offer.
+  const feature = $derived(
+    data.banner ??
+      (lists[0]?.items?.[0]
+        ? {
+            title: lists[0].items[0].title,
+            subtitle: lists[0].items[0].subtitle,
+            image: lists[0].items[0].image,
+            link: lists[0].items[0].url,
+            linkText: "Till kampanjen",
+          }
+        : null)
+  );
 </script>
 
 <div class="app">
@@ -25,31 +38,49 @@
     </button>
   </header>
 
-  <!-- Hero banner -->
-  <section class="hero">
+  <!-- Hero banner — scraped homepage banner (falls back to the first offer) -->
+  <section class="hero" style:background-image={feature?.image ? `url('${feature.image}')` : null}>
     <div class="hero-inner">
-      <!-- Placeholder area — swap for your real banner image/content -->
       <div class="hero-text">
-        <h1>DIN RUBRIK HÄR</h1>
-        <p>Beskrivning av kampanjen eller erbjudandet för studenter.</p>
+        <h1>{feature?.title ?? "DIN RUBRIK HÄR"}</h1>
+        {#if feature?.subtitle}
+          <p>{feature.subtitle}</p>
+        {/if}
       </div>
-      <button class="hero-cta">Till kampanjen</button>
+      <a class="hero-cta" href={feature?.link ?? "/utforska"}>{feature?.linkText ?? "Till kampanjen"}</a>
     </div>
     <button class="hero-arrow" aria-label="Nästa">›</button>
   </section>
 
-  <!-- Discount section -->
-  <section class="discount-section">
-    <div class="section-header">
-      <h2>{featured?.title ?? "Somriga studentrabatter ☀️"}</h2>
-      <a href="/utforska" class="see-all">→</a>
-    </div>
-    <div class="cards-scroll">
-      {#each items as item (item.id)}
-        <Card {item} />
-      {/each}
-    </div>
-  </section>
+  <!-- One carousel section per scraped list -->
+  {#each lists as list (list.id)}
+    <section class="discount-section">
+      <div class="section-header">
+        <h2>{list.title}</h2>
+        <a href="/utforska" class="see-all">→</a>
+      </div>
+      <div class="cards-scroll">
+        {#each list.items as item (item.id)}
+          <Card {item} />
+        {/each}
+      </div>
+    </section>
+  {/each}
+
+  <!-- Trending offers -->
+  {#if trending.length}
+    <section class="discount-section">
+      <div class="section-header">
+        <h2>Trendar nu 🔥</h2>
+        <a href="/utforska" class="see-all">→</a>
+      </div>
+      <div class="cards-scroll">
+        {#each trending as item (item.id)}
+          <Card {item} />
+        {/each}
+      </div>
+    </section>
+  {/if}
 
 </div>
 
@@ -64,8 +95,7 @@
   }
 
   :global(body) {
-    background: #f0f0f0;
-    font-family: sans-serif;
+    background: var(--mec-bg);
   }
 
   .app {
@@ -98,7 +128,7 @@
   }
 
   .placeholder {
-    color: #aaa;
+    color: var(--mec-muted);
     font-size: 14px;
   }
 
@@ -118,7 +148,9 @@
     margin: 12px;
     border-radius: 14px;
     overflow: hidden;
-    background: #ccc; /* swap for your image */
+    background-color: #ccc; /* fallback while the image loads */
+    background-size: cover;
+    background-position: center;
     height: 240px;
     display: flex;
     align-items: flex-end;
@@ -137,9 +169,15 @@
   }
 
   .hero-text h1 {
+    font-family: var(--mec-font-accent);
     font-size: 22px;
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
 
   .hero-text p {
@@ -148,14 +186,16 @@
   }
 
   .hero-cta {
-    background: rgb(239, 110, 0);
+    background: var(--mec-orange);
     color: white;
     border: none;
-    border-radius: 999px;
+    border-radius: var(--mec-radius-pill);
     padding: 10px 28px;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
   }
 
   .hero-arrow {
@@ -180,6 +220,7 @@
   .discount-section {
     padding: 0 12px;
     width: 100%;
+    margin-top: 22px;
   }
 
   .section-header {
@@ -190,14 +231,15 @@
   }
 
   .section-header h2 {
+    font-family: var(--mec-font-accent);
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 600;
   }
 
   .see-all {
     font-size: 20px;
     text-decoration: none;
-    color: #333;
+    color: var(--mec-text);
     font-weight: 600;
   }
 
@@ -212,5 +254,9 @@
 
   .cards-scroll::-webkit-scrollbar {
     display: none;
+  }
+
+  h2 {
+    font-size:10px;
   }
 </style>

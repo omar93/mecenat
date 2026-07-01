@@ -1,7 +1,17 @@
 {
-  "scrapedAt": "2026-06-30T18:48:58.576Z",
+  "scrapedAt": "2026-06-30T20:35:22.945Z",
   "source": "https://mecenat.com/se",
   "totalOffers": 117,
+  "banner": {
+    "title": "Samsung 💙 studenter",
+    "subtitle": "Just nu! Upp till 40 % studentrabatt på utvalda Galaxy S26, S26+ och S26 Ultra.",
+    "image": "https://img.meccdn.com/media/00b33c86-0a54-4486-8cf7-e6ec6804fa82.jfif",
+    "link": "https://mecenat.com/se/samsung",
+    "linkText": "Till kampanjen",
+    "brandId": "d9afd611-af0e-4027-8f84-081185e3c2da",
+    "validFrom": "2026-06-29T22:00:00Z",
+    "validTo": "2026-06-30T21:59:59Z"
+  },
   "lists": [
     {
       "id": "5ccd0f7e-478a-4208-b089-b460d50721a2",

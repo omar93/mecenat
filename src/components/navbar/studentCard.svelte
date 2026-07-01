@@ -16,6 +16,6 @@
 
   span {
     position: absolute;
-    margin-top: 25px;
+    margin-top: 30px;
   }
 </style>

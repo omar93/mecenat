@@ -23,7 +23,7 @@
     {#if offer.isCampaign}
       <span class="kampanj">KAMPANJ</span>
     {/if}
-    <img src={offer.image ?? "/images/banner.jpg"} alt={offer.title} />
+    <img src={offer.image ?? "/images/banner.jpg"} alt={offer.title} loading="lazy" />
   </div>
 
   <div class="card-body">
@@ -35,7 +35,7 @@
       </button>
 
       <div class="logo-box">
-        <img src={offer.brandLogo} alt={offer.brandName} />
+        <img src={offer.brandLogo} alt={offer.brandName} loading="lazy" />
       </div>
 
       <div class="middle-svg">
@@ -56,10 +56,9 @@
     flex-shrink: 0;
     width: 250px;
     height: 250px;
-    border-radius: 12px;
-    background: white;
-    box-shadow: 0 1px 6px rgba(0,0,0,0.08);
-    font-family: sans-serif;
+    border-radius: var(--mec-radius-card);
+    background: var(--mec-surface);
+    box-shadow: var(--mec-shadow-card);
     display: flex;
     flex-direction: column;
   }
@@ -72,8 +71,8 @@
   .card-image img {
     height: 100%;
     width: 100%;
-    border-top-right-radius: 12px;
-    border-top-left-radius: 12px;
+    border-top-right-radius: var(--mec-radius-card);
+    border-top-left-radius: var(--mec-radius-card);
   }
 
   .kampanj {
@@ -82,7 +81,7 @@
     width: 75px;
     top: 10px;
     left: -6px;
-    background: rgb(239, 110, 0);
+    background: var(--mec-orange);
     color: white;
     font-size: 12px;
     font-weight: 500;
@@ -101,6 +100,10 @@
     align-items: center;
     gap: 5px;
     z-index: 2;
+    flex: 1;          /* fill the remaining card height */
+    min-height: 0;    /* allow the clamped title to shrink inside the flex column */
+    border-bottom-left-radius: var(--mec-radius-card);
+    border-bottom-right-radius: var(--mec-radius-card);
   }
 
   .mid-row {
@@ -115,7 +118,7 @@
 
   .logo-box {
     background: white;
-    border-radius: 8px;
+    border-radius: var(--mec-radius-sm);
     height: 50px;
     width: 125px;
     display: flex;
@@ -136,6 +139,7 @@
     align-items: center;
     padding: 4px;
     margin-top: 20px;
+    position: relative;
   }
 
   button  {
@@ -152,33 +156,44 @@
     font-size: 12px;
     font-weight: 600;
     text-align: center;
-    color: #111;
+    color: var(--mec-text);
     line-height: 1.4;
     margin: 0;
+    /* Clamp to 2 lines so title length can't change the layout height */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
 
   .condition {
     font-size: 12px;
-    color: rgb(239, 110, 0);
+    color: var(--mec-orange);
     font-weight: 500;
+    /* Keep the subtitle on a single line with an ellipsis */
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .cta {
-    background: #10a5c5;
+    background: var(--mec-teal);
     color: white;
     border: none;
-    border-radius: 999px;
+    border-radius: var(--mec-radius-pill);
     padding: 9px 0;
     width: 82%;
     height: 30px;
     font-size: 14px;
-    font-weight: 600;
     cursor: pointer;
-    margin-top: 32px;
+    margin-top: auto;   /* pin to the bottom so every card's button aligns */
+    flex-shrink: 0;     /* never let the button compress */
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: Roboto, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-family: var(--mec-font);
     font-weight: 500;
   }
 </style>

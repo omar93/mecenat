@@ -39,10 +39,22 @@ interface ScrapedList {
   items: OfferItem[];
 }
 
+interface Banner {
+  title: string | null;
+  subtitle: string | null;
+  image: string | null;
+  link: string | null;
+  linkText: string | null;
+  brandId: string | null;
+  validFrom: string | null;
+  validTo: string | null;
+}
+
 interface ScrapeResult {
   scrapedAt: string;
   source: string;
   totalOffers: number;
+  banner: Banner | null;
   lists: ScrapedList[];
   trending: OfferItem[];
 }
@@ -125,15 +137,66 @@ async function fetchTrending(): Promise<OfferItem[]> {
   }
 }
 
+// ─── Helper: scrape the homepage hero banner ─────────────────────────────────
+// The hero banner is server-rendered into a `window.__nativemktherostate__`
+// hydration blob on the homepage; parse the offer fields straight out of it.
+async function fetchBanner(): Promise<Banner | null> {
+  try {
+    const res = await fetch(`${BASE_URL}/se`, {
+      headers: {
+        'Accept': 'text/html',
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
+      },
+    });
+
+    if (!res.ok) return null;
+
+    const html = await res.text();
+    const start = html.indexOf('window.__nativemktherostate__');
+    if (start < 0) return null;
+
+    const blob = html.slice(start, start + 4000);
+    const field = (name: string): string | null => {
+      // values are JS string literals with no embedded quotes (only \uXXXX escapes)
+      const m = blob.match(new RegExp(name + ':"([^"]*)"'));
+      if (!m) return null;
+      try {
+        return JSON.parse(`"${m[1]}"`);
+      } catch {
+        return m[1];
+      }
+    };
+
+    const image = field('image');
+    const title = field('title');
+    if (!image && !title) return null;
+
+    return {
+      title,
+      subtitle: field('subtitle'),
+      image,
+      link: field('link'),
+      linkText: field('linkText'),
+      brandId: field('brandId'),
+      validFrom: field('validFrom'),
+      validTo: field('validTo'),
+    };
+  } catch {
+    return null;
+  }
+}
+
 // ─── GET /api/scrape ─────────────────────────────────────────────────────────
 export const GET: RequestHandler = async ({ url }: { url: URL }) => {
   const saveToFile = url.searchParams.get('save') === 'true';
     
   try {
-    // Fetch all lists and trending in parallel
-    const [lists, trending] = await Promise.all([
+    // Fetch all lists, trending and the hero banner in parallel
+    const [lists, trending, banner] = await Promise.all([
       Promise.all(LIST_IDS.map((id) => fetchList(id))),
       fetchTrending(),
+      fetchBanner(),
     ]);
 
     const totalOffers = lists.reduce((sum, l) => sum + l.items.length, 0) + trending.length;
@@ -142,6 +205,7 @@ export const GET: RequestHandler = async ({ url }: { url: URL }) => {
       scrapedAt: new Date().toISOString(),
       source: 'https://mecenat.com/se',
       totalOffers,
+      banner,
       lists,
       trending,
     };
